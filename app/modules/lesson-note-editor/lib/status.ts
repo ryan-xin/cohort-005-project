@@ -38,10 +38,11 @@ function statusOf(input: NoteEditorInput, dirty: boolean): NoteEditorStatus {
 }
 
 export function describeNoteEditor(input: NoteEditorInput): NoteEditorState {
-  const length = input.draft.length;
+  // saveNote trims before it checks the limit, so count what it will store.
+  const length = input.draft.trim().length;
   const overLimit = length > MAX_NOTE_LENGTH;
   const dirty = isDirty(input.draft, input.saved);
-  const blank = input.draft.trim().length === 0;
+  const blank = length === 0;
 
   return {
     status: statusOf(input, dirty),

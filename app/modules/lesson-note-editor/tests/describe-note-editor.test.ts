@@ -107,4 +107,12 @@ describe("describeNoteEditor", () => {
     expect(state.overLimit).toBe(true);
     expect(state.canSave).toBe(false);
   });
+
+  it("counts the trimmed draft, as the server does when it saves", () => {
+    const draft = `  ${"a".repeat(MAX_NOTE_LENGTH)}\n\n`;
+    const state = describeNoteEditor({ ...base, draft, saved: null });
+    expect(state.length).toBe(MAX_NOTE_LENGTH);
+    expect(state.overLimit).toBe(false);
+    expect(state.canSave).toBe(true);
+  });
 });
