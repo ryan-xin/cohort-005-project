@@ -14,7 +14,7 @@ function NoteStatus({ status }: { status: NoteEditorStatus }) {
   switch (status.kind) {
     case "error":
       return (
-        <span role="alert" className="text-sm text-destructive">
+        <span role="alert" className="text-xs text-destructive">
           {status.message}
         </span>
       );

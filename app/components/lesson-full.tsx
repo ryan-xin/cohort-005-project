@@ -9,7 +9,7 @@ import {
   Clock,
   Github,
 } from "lucide-react";
-import { LessonProgressStatus } from "~/db/schema";
+import { LessonProgressStatus, type lessons } from "~/db/schema";
 import { Button } from "~/components/ui/button";
 import { Card, CardContent } from "~/components/ui/card";
 import {
@@ -22,7 +22,6 @@ import { LessonNote } from "~/components/lesson-note";
 import { QuizSection } from "~/components/lesson-quiz-section";
 import { YouTubePlayer } from "~/components/youtube-player";
 import { formatDuration } from "~/lib/utils";
-import type { lessons } from "~/db/schema";
 import type { Curriculum } from "~/components/lesson-curriculum-sidebar";
 import type {
   LessonQuiz,
